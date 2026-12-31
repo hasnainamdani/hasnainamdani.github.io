@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لبیک پان شاپ - مینو</title>
+    <!-- Google Font for Urdu -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            background: radial-gradient(circle at top, #1b6b28, #072d0e 70%, #031506);
+            color: #111;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .menu-card {
+            width: 100%;
+            max-width: 460px;
+            background: linear-gradient(180deg, #0d4b18 0%, #072e0f 55%, #05210a 100%);
+            border: 4px solid #d4af37;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.35), 0 15px 40px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-inner-border {
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            margin: 8px;
+            border-radius: 14px;
+            padding: 18px 14px 16px;
+        }
+
+        /* Logo Styling */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .shop-logo {
+            width: 96px;
+            height: 96px;
+            filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.45));
+            transition: transform 0.3s ease;
+        }
+
+        .shop-logo:hover {
+            transform: scale(1.06);
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .shop-title {
+            font-size: 2.7rem;
+            font-weight: 700;
+            color: #e60000;
+            line-height: 1.4;
+            text-shadow:
+                -2px -2px 0 #fff,
+                 2px -2px 0 #fff,
+                -2px  2px 0 #fff,
+                 2px  2px 0 #fff,
+                 0px  4px 12px rgba(255, 215, 0, 0.8);
+            margin-bottom: 8px;
+        }
+
+        .owner-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #8b0000, #d40000, #8b0000);
+            color: #ffffff;
+            font-size: 1.35rem;
+            font-weight: 700;
+            padding: 2px 26px 8px;
+            border-radius: 30px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 12px;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(180deg, #0b3b17, #05220c);
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 12px rgba(37, 211, 102, 0.45);
+            direction: ltr;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 18px rgba(37, 211, 102, 0.8);
+        }
+
+        .wa-icon {
+            width: 26px;
+            height: 26px;
+            background: #25D366;
+            color: #fff;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        /* Taglines */
+        .taglines {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 14px 4px 18px;
+            gap: 8px;
+        }
+
+        .tag-box {
+            background: linear-gradient(135deg, #fff8d6, #f5e08e);
+            color: #4a0e0e;
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            padding: 6px 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+            flex: 1;
+            line-height: 1.6;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Menu Items */
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 18px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(180deg, #fffdf0 0%, #f6e7b4 100%);
+            border: 2.5px solid #d4af37;
+            border-radius: 50px;
+            padding: 6px 18px 6px 6px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+            text-decoration: none;
+            color: #111;
+            transition: transform 0.15s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .item-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0b0b0b;
+            padding-right: 6px;
+            line-height: 1.8;
+        }
+
+        .price-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 90px;
+        }
+
+        .price-badge {
+            background: linear-gradient(180deg, #d90000, #8a0000);
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 2px 14px 5px;
+            border-radius: 30px;
+            border: 1.5px solid #ffd700;
+            white-space: nowrap;
+            line-height: 1.5;
+        }
+
+        /* Footer Section */
+        .footer {
+            background: linear-gradient(90deg, #4b0000, #8a0000, #4b0000);
+            border: 2px solid #d4af37;
+            border-radius: 14px;
+            padding: 10px 14px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .footer-title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #ffe066;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            line-height: 1.5;
+        }
+
+        .footer-sub {
+            font-size: 0.95rem;
+            color: #fff;
+            margin-top: 2px;
+        }
+
+        .order-note {
+            text-align: center;
+            color: #f3e5ab;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 380px) {
+            .shop-logo { width: 80px; height: 80px; }
+            .shop-title { font-size: 2.2rem; }
+            .item-name { font-size: 1.05rem; }
+            .price-badge { font-size: 0.95rem; padding: 2px 10px 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-card">
+        <div class="menu-inner-border">
+
+            <!-- Header -->
+            <div class="header">
+                <!-- Custom Royal Paan SVG Logo with LPH -->
+                <div class="logo-container">
+                    <svg class="shop-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fff099"/>
+                                <stop offset="50%" stop-color="#d4af37"/>
+                                <stop offset="100%" stop-color="#9c7211"/>
+                            </linearGradient>
+                            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#4ade42"/>
+                                <stop offset="60%" stop-color="#137a18"/>
+                                <stop offset="100%" stop-color="#073d0a"/>
+                            </linearGradient>
+                            <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#7a0000"/>
+                                <stop offset="100%" stop-color="#2b0000"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Outer Gold Ring -->
+                        <circle cx="60" cy="60" r="56" fill="url(#goldGrad)"/>
+                        <!-- Inner Deep Red Circle -->
+                        <circle cx="60" cy="60" r="50" fill="url(#bgGrad)" stroke="#ffd700" stroke-width="1.5"/>
+                        <!-- Decorative Dashed Inner Ring -->
+                        <circle cx="60" cy="60" r="45" fill="none" stroke="rgba(255,215,0,0.5)" stroke-width="1" stroke-dasharray="3,3"/>
+                        <!-- Small Crown at Top -->
+                        <path d="M46 28 L49 18 L55 24 L60 15 L65 24 L71 18 L74 28 Z" fill="url(#goldGrad)"/>
+                        <!-- Stylized Paan Leaf -->
+                        <path d="M60 92 C34 80, 30 50, 48 36 C55 31, 60 39, 60 44 C60 39, 65 31, 72 36 C90 50, 86 80, 60 92 Z" fill="url(#leafGrad)" stroke="#ffd700" stroke-width="2"/>
+                        <!-- Subtle Veins -->
+                        <path d="M60 44 Q60 68 60 91" fill="none" stroke="rgba(200,255,140,0.35)" stroke-width="1.4" stroke-linecap="round"/>
+                        <path d="M60 56 Q50 52 44 50 M60 56 Q70 52 76 50 M60 76 Q52 73 48 72 M60 76 Q68 73 72 72" fill="none" stroke="rgba(200,255,140,0.35)" stroke-width="1" stroke-linecap="round"/>
+                        <!-- LPH Text inside Paan Leaf -->
+                        <text x="60" y="68" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="900" fill="url(#goldGrad)" stroke="#1b0000" stroke-width="0.6" letter-spacing="1.5">LPH</text>
+                        <!-- Sparkle Stars -->
+                        <circle cx="30" cy="40" r="1.5" fill="#fff099"/>
+                        <circle cx="90" cy="40" r="1.5" fill="#fff099"/>
+                        <circle cx="60" cy="100" r="1.8" fill="#fff099"/>
+                    </svg>
+                </div>
+
+                <div class="shop-title">لبیک پان شاپ</div>
+                <div class="owner-badge">محمد کاشف</div>
+                <br>
+                <a class="whatsapp-btn" href="https://wa.me/923212693468?text=Assalam-o-Alaikum!%20Mujhe%20paan%20order%20karna%20hai." target="_blank">
+                    <span class="wa-icon">&#9742;</span>
+                    <span>03212693468</span>
+                </a>
+            </div>
+
+            <!-- Taglines -->
+            <div class="taglines">
+                <div class="tag-box">ذائقہ ایسا<br>جو یاد رہ جائے!</div>
+                <div class="tag-box">معیار بھی اور ذائقہ بھی<br>بہترین!</div>
+            </div>
+
+            <!-- Menu List -->
+            <div class="menu-list">
+                <a class="menu-item" href="https://wa.me/923212693468?text=Assalam-o-Alaikum!%20Mujhe%20Tambaku%20wala%20Chhota%20Paan%20chahiye." target="_blank">
+                    <span class="item-name">تمباکو والا چھوٹا پان</span>
+                    <span class="price-group">
+                        <span class="price-badge">30 روپے</span>
+                        <span class="price-badge">50 روپے</span>
+                    </span>
+                </a>
+
+                <a class="menu-item" href="https://wa.me/923212693468?text=Assalam-o-Alaikum!%20Mujhe%20Tambaku%20wala%20Bara%20Paan%20chahiye." target="_blank">
+                    <span class="item-name">تمباکو والا بڑا پان</span>
+                    <span class="price-badge">40 روپے</span>
+                </a>
+
+                <a class="menu-item" href="https://wa.me/923212693468?text=Assalam-o-Alaikum!%20Mujhe%20Indian%20Tambaku%20wala%20Paan%20chahiye." target="_blank">
+                    <span class="item-name">انڈین تمباکو والا پان</span>
+                    <span class="price-badge">60 روپے</span>
+                </a>
+
+                <a class="menu-item" href="https://wa.me/923212693468?text=Assalam-o-Alaikum!%20Mujhe%20Raja%20Sahab%20Paan%20chahiye." target="_blank">
+                    <span class="item-name">راجا صاحب پان</span>
+                    <span class="price-badge">60 روپے</span>
+                </a>
+
+                <a class="menu-item" href="https://wa.me/923212693468?text=Assalam-o-Alaikum!%20Mujhe%20Sada%20Khushbu%20Paan%20chahiye." target="_blank">
+                    <span class="item-name">سادہ خوشبو پان</span>
+                    <span class="price-badge">60 روپے</span>
+                </a>
+
+                <a class="menu-item" href="https://wa.me/923212693468?text=Assalam-o-Alaikum!%20Mujhe%20Meetha%20Paan%20chahiye." target="_blank">
+                    <span class="item-name">میٹھا پان</span>
+                    <span class="price-badge">60 روپے</span>
+                </a>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-title">لبیک پان شاپ</div>
+                <div class="footer-sub">ذائقہ ایسا جو یاد رہ جائے!</div>
+            </div>
+
+            <div class="order-note">آرڈر کرنے کے لیے کسی بھی پان پر کلک کریں</div>
+
+        </div>
+    </div>
+
+</body>
+</html>
